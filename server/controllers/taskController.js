@@ -1,5 +1,33 @@
 ﻿const Task = require('../models/Task');
 
+
+
+
+const validateDueDate = (dueDate) => {
+  if (!dueDate) {
+    return "Due date is required";
+  }
+
+  const selectedDate = new Date(dueDate);
+
+  if (isNaN(selectedDate.getTime())) {
+    return "Invalid due date";
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  selectedDate.setHours(0, 0, 0, 0);
+
+  if (selectedDate < today) {
+    return "Due date cannot be in the past";
+  }
+
+  return null;
+};
+
+
+
+
 // @desc  Get all tasks
 // @route GET /api/tasks
 // @access Admin
@@ -40,6 +68,11 @@ const getTaskById = async (req, res) => {
 const createTask = async (req, res) => {
   const { title, description, status, assignedTo, dueDate } = req.body;
 
+  const error = validateDueDate(dueDate);
+if (error) {
+  return res.status(400).json({ message: error });
+}
+
   try {
     const task = await Task.create({
       title,
@@ -60,6 +93,14 @@ const createTask = async (req, res) => {
 // @route PUT /api/tasks/:id
 // @access Admin
 const updateTask = async (req, res) => {
+
+ if(req.body.dueDate) {
+    const error = validateDueDate(req.body.dueDate);
+    if (error) {
+      return res.status(400).json({ message: error });
+    }
+  }
+
   try {
     const task = await Task.findById(req.params.id);
     if (!task) return res.status(404).json({ message: 'Task not found' });
