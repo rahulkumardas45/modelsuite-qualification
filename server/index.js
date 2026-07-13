@@ -8,6 +8,7 @@ const userRoutes = require('./routes/userRoutes');
 const talentRoutes = require('./routes/talentRoutes');
 const submissionRoutes = require('./routes/submissionRoutes');
 const path = require('path');
+const multer = require("multer");
 
 connectDB();
 
@@ -26,6 +27,23 @@ app.use('/api/submissions', submissionRoutes);
 
 // Health check
 app.get('/', (req, res) => res.send('Task Pipeline API is running...'));
+
+
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    return res.status(400).json({
+      message: err.message,
+    });
+  }
+
+  if (err) {
+    return res.status(400).json({
+      message: err.message,
+    });
+  }
+
+  next();
+});
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
