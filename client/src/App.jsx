@@ -1,11 +1,12 @@
-﻿import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import SubmissionsPage from './pages/admin/SubmissionsPage';
-import TalentDashboard from './pages/talent/TalentDashboard';
-import NotFoundPage from './pages/NotFoundPage';
+﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import SubmissionsPage from "./pages/admin/SubmissionsPage";
+import TalentDashboard from "./pages/talent/TalentDashboard";
+import NotFoundPage from "./pages/NotFoundPage";
+import SubmissionHistory from "./pages/talent/SubmissionHistory";
 // "Unauthorized" message — confusing UX for the user
 const PrivateRoute = ({ children, role }) => {
   const { user } = useAuth();
@@ -30,7 +31,7 @@ function App() {
               </PrivateRoute>
             }
           />
-          
+
           <Route
             path="/admin/tasks"
             element={
@@ -47,6 +48,16 @@ function App() {
               </PrivateRoute>
             }
           />
+
+          <Route
+            path="/talent/history"
+            element={
+              <PrivateRoute role="Talent">
+                <SubmissionHistory />
+              </PrivateRoute>
+            }
+          />
+
           <Route
             path="/admin/submissions"
             element={
@@ -55,7 +66,7 @@ function App() {
               </PrivateRoute>
             }
           />
-          
+
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>

@@ -18,6 +18,22 @@ const IconTasks = () => (
   </svg>
 );
 
+const IconHistory = () => (
+  <svg
+    className="nav-icon"
+    viewBox="0 0 20 20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M10 3v7l4 2" />
+    <circle cx="10" cy="10" r="7" />
+  </svg>
+);
+
+
 const IconLogout = () => (
   <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M13 10H3M13 10l-3-3M13 10l-3 3"/>
@@ -28,6 +44,7 @@ const IconLogout = () => (
 const navItems = [
   { label: 'My Dashboard', path: '/talent/dashboard', Icon: IconDashboard },
   { label: 'My Tasks',     path: '/talent/tasks',     Icon: IconTasks     },
+  { label: 'History', path: '/talent/history', Icon: IconHistory },
 ];
 
 const TalentSidebar = () => {

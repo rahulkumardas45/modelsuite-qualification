@@ -105,4 +105,27 @@ const reviewSubmission = async (req, res) => {
   }
 };
 
-module.exports = { submitTask, getSubmission, getAllSubmissions, reviewSubmission };
+
+// @desc  Get logged in talent submission history
+// @route GET /api/submissions/history
+// @access Talent
+
+const getSubmissionHistory = async (req, res) => {
+  try {
+    const submissions = await Submission.find({
+      talentId: req?.user?._id,
+    })
+      .populate("taskId", "title")
+      .sort({ createdAt: -1 });
+
+    res.json(submissions);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+
+
+module.exports = { submitTask, getSubmission, getAllSubmissions, reviewSubmission, getSubmissionHistory };
